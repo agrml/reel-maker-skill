@@ -1,0 +1,18 @@
+{
+  "subject": {
+    "name": "red Toyota 4Runner",
+    "color": "#b0203f"
+  },
+  "variants_per_format": 3,
+  "grade_strength": 0.5,
+  "reel_seconds": 30,
+  "shots_per_reel": [12, 18],
+  "speed": {
+    "people_on_foot_at_most": 1.2,
+    "wide_driving": [2.0, 4.0],
+    "close_driving": [1.5, 4.0],
+    "orbit": [2.0, 2.5],
+    "fast_close_pass": 0.6
+  },
+  "output_folder": "posts/<YYYY-MM-DD>-<topic>-reel"
+}
