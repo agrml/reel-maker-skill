@@ -1,9 +1,11 @@
 ---
 name: reel-maker
-description: Turn a folder of drone clips into social reels on a Mac - three vertical and three horizontal variants to choose from, then a final built from the user's feedback, cut to the beat of a track, with a crop that follows the car, mild color enhancement, everything from the command line. Set up for off-road tours with a red Toyota 4Runner, and easy to retune for another car, bike or boat in `settings.json`. Use whenever the user wants a reel, clip, edit or montage made from drone or off-road footage, even if they only drop a folder and say «смонтируй ролик», «сделай рилс из этих клипов», «нарежь видос с поездки», "make a video from these". macOS only.
+description: Turn a folder of drone clips into social reels on a Mac - three vertical and three horizontal variants to choose from, then a final built from the user's feedback, cut to the beat of a track, with a crop that follows the car, mild color enhancement, everything from the command line. Set up for off-road footage of a red Toyota 4Runner, and easy to retune for another car, bike or boat in `settings.json`. Also puts a map next to any clips, with a dot that follows a GPS track. Use whenever the user wants a reel, clip, edit or montage made from drone or off-road footage, even if they only drop a folder and say «смонтируй ролик», «сделай рилс из этих клипов», «нарежь видос с поездки», "make a video from these", or has a GPX, KML or KMZ track to show with the clips («вставь карту в видео», «видео с картой»). macOS only.
 ---
 
 # Reel maker
+
+This file is about reels. For a video with a map and a GPS track read [route_map/ROUTE_MAP.md](route_map/ROUTE_MAP.md) instead: it is a separate section, and of this file it needs only "Setup" and, for a track of music, "Choose the music".
 
 From a folder of clips to several variants of a vertical and a horizontal reel, and from the user's reaction to them to one final of each.
 

@@ -28,7 +28,7 @@ def make_shot(
     subprocess.run(
         ["ffmpeg", "-nostdin", "-v", "error", "-y", "-hwaccel", "videotoolbox", "-ss", str(cut.shot.start + middle),
          "-i", str(cut.clip.path), "-map", "0:v:0",
-         "-vf", f"setpts=PTS+{middle}/TB,{framing},{_get_rgb_conversion(clip=cut.clip)},format=rgb24",
+         "-vf", f"setpts=PTS+{middle}/TB,{framing},{get_rgb_conversion(clip=cut.clip)},format=rgb24",
          "-frames:v", "1", "-update", "1", str(before)],
         check=True,
     )
@@ -56,7 +56,7 @@ def join_reel(*, timeline: Timeline, parts: list[Path], work_folder: Path, outpu
          "-c", "copy", str(silent)],
         check=True,
     )
-    _add_music(
+    add_music(
         video=silent, music=reel.music, music_start=timeline.grid.first_beat, duration=timeline.seconds,
         output_file=output_file,
     )
@@ -98,7 +98,7 @@ def _build_framing(*, cut: Cut, centers: tuple[Point, ...]) -> str:
     ))
 
 
-def _get_rgb_conversion(*, clip: Clip) -> str:
+def get_rgb_conversion(*, clip: Clip) -> str:
     matrix = SCALE_MATRICES[clip.color_space]
     color_range = "pc" if clip.is_full_range else "tv"
     return f"scale=in_color_matrix={matrix}:in_range={color_range}"
@@ -120,7 +120,7 @@ def _render_shot(
     decoder = subprocess.Popen(
         ["ffmpeg", "-nostdin", "-v", "error", "-hwaccel", "videotoolbox", "-ss", str(shot.start),
          "-t", str(cut.source_seconds + 0.5), "-i", str(cut.clip.path), "-map", "0:v:0",
-         "-vf", f"{filters},{_get_rgb_conversion(clip=cut.clip)},format=bgra",
+         "-vf", f"{filters},{get_rgb_conversion(clip=cut.clip)},format=bgra",
          "-fps_mode", "passthrough", "-frames:v", str(cut.frames), "-f", "rawvideo", "-pix_fmt", "bgra", "-"],
         stdout=subprocess.PIPE,
     )
@@ -174,7 +174,7 @@ def _check_frame_count(*, video: Path, label: str, expected: int) -> None:
         raise RenderError(f"{label}: {count} frames instead of {expected}, the cuts would miss the beat")
 
 
-def _add_music(*, video: Path, music: Path, music_start: float, duration: float, output_file: Path) -> None:
+def add_music(*, video: Path, music: Path, music_start: float, duration: float, output_file: Path) -> None:
     fades = f"afade=t=in:d=0.02,afade=t=out:st={duration - FADE_OUT_SECONDS:.3f}:d={FADE_OUT_SECONDS}"
     subprocess.run(
         ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(video), "-ss", f"{music_start:.3f}",

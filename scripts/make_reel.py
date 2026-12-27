@@ -7,7 +7,6 @@ Usage: python3 -B make_reel.py <footage folder> <plan.json> <work folder> <outpu
 
 import argparse
 import os
-import subprocess
 import sys
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
@@ -25,6 +24,7 @@ from pace import measure_pace, read_ground  # noqa: E402
 from plan import Plan, read_plan  # noqa: E402
 from render import join_reel, make_shot  # noqa: E402
 from report import Followed, compare_paces, cut_tiles, describe, save_framing_sheet  # noqa: E402
+from swift_programs import compile_program  # noqa: E402
 from timeline import Cut, Timeline, lay_out  # noqa: E402
 from tracking import read_samples, track_subject  # noqa: E402
 
@@ -110,20 +110,10 @@ def _probe_clips(*, plan: Plan, footage_folder: Path) -> dict[str, Clip]:
 def _compile_tools(*, folder: Path) -> Tools:
     folder.mkdir(parents=True, exist_ok=True)
     names = ("apple_grade", "track_subject", "align_background")
-    grader, tracker, aligner = _collect(items=names, action=lambda name: _compile(name=name, folder=folder))
+    grader, tracker, aligner = _collect(
+        items=names, action=lambda name: compile_program(source=SCRIPTS / f"{name}.swift", folder=folder),
+    )
     return Tools(grader=grader, tracker=tracker, aligner=aligner)
-
-
-def _compile(*, name: str, folder: Path) -> Path:
-    source, program = SCRIPTS / f"{name}.swift", folder / name
-    if not program.exists() or program.stat().st_mtime < source.stat().st_mtime:
-        compiled = subprocess.run(
-            ["swiftc", "-O", "-o", str(program), str(source)], stderr=subprocess.PIPE, text=True,
-        )
-        if compiled.returncode != 0:
-            raise RenderError(f"Apple's Swift compiler could not build {source.name}:\n{compiled.stderr.strip()}")
-
-    return program
 
 
 def _follow(*, cut: Cut, color: str, tools: Tools) -> Followed:

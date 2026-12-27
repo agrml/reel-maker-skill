@@ -8,6 +8,10 @@ The scripts keep the car in frame with a moving crop, so there are no black bord
 
 Tracking, color and rendering run on your Mac. Claude chooses shots by looking at small preview frames, so those frames do go to Claude.
 
+## Route map
+
+A separate section of the skill puts a map next to any footage: the clips, sped up, on one side and a dot that follows your GPS track on the other. Give Claude the clips and the track (GPX, KML or KMZ, with times in it). Every clip finds its place on the track by the time it was recorded. The map comes from Apple Maps, so this part needs the internet, and Apple learns which area you asked for.
+
 ## Requirements
 
 - macOS with the Xcode Command Line Tools (`xcode-select --install`)
@@ -29,9 +33,11 @@ To update, run `git pull` in that folder.
 
 Tell Claude something like "make reels from the clips in ~/Movies/weekend". You can name a track or let Claude suggest a few. No music comes with the skill.
 
+For a map: "put a map with track.gpx next to the clips in ~/Movies/weekend".
+
 ## Settings
 
-The defaults are for off-road trips with a red Toyota 4Runner. `settings.json` holds the subject and its color, the number of variants, the reel length, the speeds and the color strength. Put the values you want to change into `settings.local.json` next to it:
+The defaults are for off-road footage of a red Toyota 4Runner. `settings.json` holds the subject and its color, the number of variants, the reel length, the speeds and the color strength. Put the values you want to change into `settings.local.json` next to it:
 
 ```json
 {
